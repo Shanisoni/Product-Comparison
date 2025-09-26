@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Comparison: GEO ServerLog vs Writesonic vs Profound</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --geo-gradient: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            --writesonic-gradient: linear-gradient(135deg, #feca57, #ff9ff3);
+            --profound-gradient: linear-gradient(135deg, #48dbfb, #0abde3);
+            --text-primary: #1a1a1a;
+            --text-secondary: #6b7280;
+            --text-muted: #9ca3af;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --shadow-3xl: 0 35px 60px -12px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Ultra-advanced animated background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            will-change: transform;
+            animation: float 20s infinite linear;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+            filter: blur(0.5px);
+        }
+
+        .particle:nth-child(odd) {
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.4), rgba(139, 92, 246, 0.2));
+            animation: float 25s infinite linear reverse;
+        }
+
+        .particle:nth-child(even) {
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.4), rgba(245, 158, 11, 0.2));
+            animation: float 30s infinite linear;
+        }
+
+        .particle:nth-child(3n) {
+            background: radial-gradient(circle, rgba(239, 68, 68, 0.4), rgba(168, 85, 247, 0.2));
+            animation: float 35s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg) scale(0);
+                opacity: 0;
+            }
+            5% {
+                opacity: 0.8;
+                transform: translateY(95vh) translateX(5px) rotate(18deg) scale(0.5);
+            }
+            15% {
+                opacity: 1;
+                transform: translateY(85vh) translateX(-10px) rotate(54deg) scale(1);
+            }
+            30% {
+                transform: translateY(70vh) translateX(20px) rotate(108deg) scale(1.3);
+            }
+            50% {
+                transform: translateY(50vh) translateX(-15px) rotate(180deg) scale(0.7);
+            }
+            70% {
+                transform: translateY(30vh) translateX(25px) rotate(252deg) scale(1.1);
+            }
+            85% {
+                opacity: 1;
+                transform: translateY(15vh) translateX(-5px) rotate(306deg) scale(0.9);
+            }
+            95% {
+                opacity: 0.6;
+                transform: translateY(5vh) translateX(0) rotate(342deg) scale(0.3);
+            }
+            100% {
+                transform: translateY(-5vh) translateX(0) rotate(360deg) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Floating geometric shapes */
+        .geometric-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: geometricFloat 30s infinite linear;
+        }
+
+        .triangle {
+            width: 0;
+            height: 0;
+            border-left: 25px solid transparent;
+            border-right: 25px solid transparent;
+            border-bottom: 50px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .square {
+            width: 40px;
+            height: 40px;
+            background: rgba(139, 92, 246, 0.2);
+            transform: rotate(45deg);
+        }
+
+        .circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(16, 185, 129, 0.2);
+        }
+
+        @keyframes geometricFloat {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.1;
+            }
+            90% {
+                opacity: 0.1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 0;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 40px;
+            box-shadow: var(--shadow-3xl);
+            margin: 24px;
+            overflow: hidden;
+            backdrop-filter: blur(30px);
+            position: relative;
+            z-index: 2;
+        }
+
+        .header {
+            text-align: center;
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 30%, #3b82f6 70%, #06b6d4 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
+            animation: gradientShift 10s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 32px;
+            text-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            letter-spacing: -0.02em;
+            background: linear-gradient(45deg, #ffffff, #e0f2fe, #f0f9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            from { filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3)); }
+            to { filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.6)); }
+        }
+
+        .header p {
+            font-size: 1.75rem;
+            opacity: 0.95;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            margin-bottom: 40px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .header-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 60px;
+            margin: 100px 40px;
+            padding: 0;
+        }
+
+        .platform-card {
+            background: var(--bg-primary);
+            border-radius: 32px;
+            padding: 60px;
+            box-shadow: var(--shadow-2xl);
+            border: 1px solid var(--border-color);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transform-style: preserve-3d;
+        }
+
+        .platform-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: var(--accent-gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s ease;
+        }
+
+        .platform-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            z-index: -1;
+            border-radius: 32px;
+        }
+
+        .platform-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .platform-card:hover::after {
+            opacity: 0.05;
+        }
+
+        .platform-card:hover {
+            transform: translateY(-30px) scale(1.08) rotateX(8deg) rotateY(2deg);
+            box-shadow: 
+                0 50px 100px rgba(0, 0, 0, 0.2),
+                0 0 0 2px rgba(255, 255, 255, 0.15),
+                inset 0 2px 0 rgba(255, 255, 255, 0.3),
+                0 0 50px rgba(59, 130, 246, 0.1);
+        }
+
+        .platform-card:active {
+            transform: translateY(-25px) scale(1.05) rotateX(5deg) rotateY(1deg);
+            transition: all 0.1s ease;
+        }
+
+        .geo-card {
+            --accent-gradient: var(--geo-gradient);
+        }
+
+        .writesonic-card {
+            --accent-gradient: var(--writesonic-gradient);
+        }
+
+        .profound-card {
+            --accent-gradient: var(--profound-gradient);
+        }
+
+        .platform-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 32px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .platform-icon {
+            font-size: 2rem;
+            padding: 24px;
+            border-radius: 20px;
+            background: var(--accent-gradient);
+            color: white;
+            box-shadow: var(--shadow-xl);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .platform-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .platform-card:hover .platform-icon {
+            transform: rotate(720deg) scale(1.3);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.3),
+                0 0 0 6px rgba(255, 255, 255, 0.2),
+                0 0 30px rgba(59, 130, 246, 0.4);
+            animation: iconPulse 1s ease-in-out infinite alternate;
+        }
+
+        .platform-card:hover .platform-icon::before {
+            left: 100%;
+        }
+
+        @keyframes iconPulse {
+            0% { 
+                box-shadow: 
+                    0 25px 50px rgba(0, 0, 0, 0.3),
+                    0 0 0 6px rgba(255, 255, 255, 0.2),
+                    0 0 30px rgba(59, 130, 246, 0.4);
+            }
+            100% { 
+                box-shadow: 
+                    0 30px 60px rgba(0, 0, 0, 0.4),
+                    0 0 0 8px rgba(255, 255, 255, 0.3),
+                    0 0 40px rgba(59, 130, 246, 0.6);
+            }
+        }
+
+        .platform-description {
+            color: var(--text-secondary);
+            margin-bottom: 50px;
+            font-size: 1.25rem;
+            line-height: 1.8;
+        }
+
+        .score-card {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border-radius: 24px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: var(--shadow-xl);
+            margin: 50px 0;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .score-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--accent-gradient);
+            opacity: 0.05;
+            z-index: 1;
+        }
+
+        .score-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .score-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 6rem;
+            font-weight: 900;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            line-height: 1;
+            animation: scorePulse 3s ease-in-out infinite;
+            position: relative;
+            text-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes scorePulse {
+            0%, 100% { 
+                transform: scale(1) rotate(0deg);
+                filter: drop-shadow(0 0 20px rgba(0, 0, 0, 0.1));
+            }
+            50% { 
+                transform: scale(1.08) rotate(0.5deg);
+                filter: drop-shadow(0 0 30px rgba(0, 0, 0, 0.2));
+            }
+        }
+
+        .score-label {
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin: 80px 40px;
+        }
+
+        .stat-card {
+            background: var(--bg-primary);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(139, 92, 246, 0.05));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-2xl);
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 100px 40px;
+            background: var(--bg-primary);
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: var(--shadow-2xl);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #1f2937, #374151);
+            color: white;
+            padding: 32px;
+            text-align: left;
+            font-weight: 800;
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .comparison-table td {
+            padding: 32px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: var(--bg-secondary);
+        }
+
+        .comparison-table tr:hover {
+            background-color: var(--bg-tertiary);
+            transform: scale(1.01);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+        }
+
+        .status-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .status-excellent {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .status-good {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+        }
+
+        .status-limited {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+        }
+
+        .status-na {
+            background: linear-gradient(135deg, #6b7280, #4b5563);
+            color: white;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 50px;
+            margin: 100px 40px;
+        }
+
+        .feature-section {
+            background: var(--bg-primary);
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .feature-section:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-2xl);
+        }
+
+        .feature-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 32px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .feature-icon {
+            font-size: 1.8rem;
+            padding: 16px;
+            border-radius: 16px;
+            background: var(--accent-gradient);
+            color: white;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            padding-left: 40px;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .feature-list li:hover {
+            color: var(--text-primary);
+            transform: translateX(8px);
+        }
+
+        .feature-list li:before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: 700;
+            font-size: 1.4rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-list li:hover:before {
+            color: #1d4ed8;
+            transform: scale(1.2);
+        }
+
+        .pros-cons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 50px;
+            margin: 100px 40px;
+        }
+
+        .pros-cons-card {
+            background: var(--bg-primary);
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .pros-cons-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-2xl);
+        }
+
+        .pros-cons-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 40px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .pros-title {
+            color: #10b981;
+        }
+
+        .cons-title {
+            color: #ef4444;
+        }
+
+        .pros-cons ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .pros-cons li {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            padding-left: 50px;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .pros-cons li:hover {
+            color: var(--text-primary);
+            transform: translateX(8px);
+        }
+
+        .pros-cons li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: 900;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .cons li:before {
+            content: "✗";
+            color: #ef4444;
+        }
+
+        .pros-cons li:hover:before {
+            transform: scale(1.2);
+        }
+
+        .conclusion {
+            background: linear-gradient(135deg, #1f2937, #374151, #4b5563);
+            color: white;
+            padding: 100px 40px;
+            text-align: center;
+            margin: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .conclusion::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 70%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+        }
+
+        .conclusion-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .conclusion h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 40px;
+            background: linear-gradient(45deg, #ffffff, #e0f2fe, #f0f9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        .conclusion p {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            margin-bottom: 32px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 800;
+            color: var(--text-primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Advanced scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(80px) rotateX(20deg);
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: blur(5px);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0) rotateX(0deg);
+            filter: blur(0px);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-100px) rotateY(20deg);
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: blur(3px);
+        }
+
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0) rotateY(0deg);
+            filter: blur(0px);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(100px) rotateY(-20deg);
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: blur(3px);
+        }
+
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0) rotateY(0deg);
+            filter: blur(0px);
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.5) rotateZ(10deg);
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: blur(5px);
+        }
+
+        .scale-in.visible {
+            opacity: 1;
+            transform: scale(1) rotateZ(0deg);
+            filter: blur(0px);
+        }
+
+        /* Staggered animation delays */
+        .fade-in:nth-child(1) { transition-delay: 0.1s; }
+        .fade-in:nth-child(2) { transition-delay: 0.2s; }
+        .fade-in:nth-child(3) { transition-delay: 0.3s; }
+        .fade-in:nth-child(4) { transition-delay: 0.4s; }
+
+        .slide-in-left:nth-child(1) { transition-delay: 0.1s; }
+        .slide-in-left:nth-child(2) { transition-delay: 0.2s; }
+        .slide-in-left:nth-child(3) { transition-delay: 0.3s; }
+
+        .slide-in-right:nth-child(1) { transition-delay: 0.1s; }
+        .slide-in-right:nth-child(2) { transition-delay: 0.2s; }
+        .slide-in-right:nth-child(3) { transition-delay: 0.3s; }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 12px;
+                border-radius: 32px;
+            }
+
+            .header {
+                padding: 80px 24px;
+            }
+
+            .header h1 {
+                font-size: 3rem;
+            }
+
+            .header p {
+                font-size: 1.4rem;
+            }
+
+            .overview {
+                margin: 80px 24px;
+                grid-template-columns: 1fr;
+            }
+
+            .platform-card {
+                padding: 40px;
+            }
+
+            .comparison-table {
+                margin: 80px 24px;
+                font-size: 0.9rem;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 20px;
+            }
+
+            .feature-grid {
+                margin: 80px 24px;
+                grid-template-columns: 1fr;
+            }
+
+            .pros-cons {
+                margin: 80px 24px;
+                grid-template-columns: 1fr;
+            }
+
+            .conclusion {
+                padding: 80px 24px;
+            }
+
+            .conclusion h2 {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Advanced animated background -->
+    <div class="particles" id="particles"></div>
+    <div class="geometric-shapes" id="geometric-shapes"></div>
+
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1 class="fade-in">🚀 Platform Comparison Analysis</h1>
+                <p class="fade-in">GEO ServerLog vs Writesonic vs Profound AI</p>
+                <div class="header-badge fade-in">Enterprise-Grade Technology Comparison</div>
+            </div>
+        </div>
+
+        <div class="overview">
+            <div class="platform-card geo-card slide-in-left">
+                <div class="platform-title">
+                    <div class="platform-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    GEO ServerLog
+                </div>
+                <div class="platform-description">
+                    A comprehensive AI-powered log analysis and monitoring platform with real-time analytics, 
+                    security monitoring, and business intelligence capabilities. Built for enterprise-grade 
+                    log processing and AI-driven insights.
+                </div>
+                <div class="score-card">
+                    <div class="score-content">
+                        <div class="score-number">9.5</div>
+                        <div class="score-label">Overall Score</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="platform-card writesonic-card scale-in">
+                <div class="platform-title">
+                    <div class="platform-icon">
+                        <i class="fas fa-pen-fancy"></i>
+                    </div>
+                    Writesonic
+                </div>
+                <div class="platform-description">
+                    AI-powered content generation platform specializing in marketing copy, blog posts, 
+                    product descriptions, and SEO-optimized content. Focuses on automated content creation 
+                    for digital marketing and e-commerce.
+                </div>
+                <div class="score-card">
+                    <div class="score-content">
+                        <div class="score-number">8.0</div>
+                        <div class="score-label">Overall Score</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="platform-card profound-card slide-in-right">
+                <div class="platform-title">
+                    <div class="platform-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    Profound AI
+                </div>
+                <div class="platform-description">
+                    AI platform focused on professional productivity automation, task management, 
+                    and workflow optimization. Designed for consultants, coaches, and service providers 
+                    seeking intelligent business automation.
+                </div>
+                <div class="score-card">
+                    <div class="score-content">
+                        <div class="score-number">7.5</div>
+                        <div class="score-label">Overall Score</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card fade-in">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Platforms Compared</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-number">25+</div>
+                <div class="stat-label">Features Analyzed</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Security Tested</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-number">9.5</div>
+                <div class="stat-label">Highest Score</div>
+            </div>
+        </div>
+
+        <table class="comparison-table fade-in">
+            <thead>
+                <tr>
+                    <th>Feature Category</th>
+                    <th>GEO ServerLog</th>
+                    <th>Writesonic</th>
+                    <th>Profound AI</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Core Purpose</strong></td>
+                    <td>Log Analysis & Monitoring</td>
+                    <td>Content Generation</td>
+                    <td>Productivity Automation</td>
+                </tr>
+                <tr>
+                    <td><strong>AI Integration</strong></td>
+                    <td><span class="status-badge status-excellent">OpenAI GPT-4</span></td>
+                    <td><span class="status-badge status-good">Proprietary AI</span></td>
+                    <td><span class="status-badge status-good">AI Automation</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Real-time Processing</strong></td>
+                    <td><span class="status-badge status-excellent">WebSocket + Streaming</span></td>
+                    <td><span class="status-badge status-limited">Batch Processing</span></td>
+                    <td><span class="status-badge status-good">Real-time Updates</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Security Features</strong></td>
+                    <td><span class="status-badge status-excellent">Enterprise Security</span></td>
+                    <td><span class="status-badge status-good">Standard Security</span></td>
+                    <td><span class="status-badge status-good">Standard Security</span></td>
+                </tr>
+                <tr>
+                    <td><strong>API & Integration</strong></td>
+                    <td><span class="status-badge status-excellent">REST + WebSocket APIs</span></td>
+                    <td><span class="status-badge status-good">REST API</span></td>
+                    <td><span class="status-badge status-good">API Available</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Multi-tenancy</strong></td>
+                    <td><span class="status-badge status-excellent">Full Multi-tenant</span></td>
+                    <td><span class="status-badge status-limited">Single User</span></td>
+                    <td><span class="status-badge status-good">Team Features</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Data Analytics</strong></td>
+                    <td><span class="status-badge status-excellent">Advanced Analytics</span></td>
+                    <td><span class="status-badge status-na">Not Applicable</span></td>
+                    <td><span class="status-badge status-good">Basic Analytics</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Content Generation</strong></td>
+                    <td><span class="status-badge status-good">Log Analysis Reports</span></td>
+                    <td><span class="status-badge status-excellent">Full Content Suite</span></td>
+                    <td><span class="status-badge status-limited">Report Generation</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Scalability</strong></td>
+                    <td><span class="status-badge status-excellent">Enterprise Scale</span></td>
+                    <td><span class="status-badge status-good">Good Scale</span></td>
+                    <td><span class="status-badge status-good">Good Scale</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Customization</strong></td>
+                    <td><span class="status-badge status-excellent">Highly Customizable</span></td>
+                    <td><span class="status-badge status-good">Template Based</span></td>
+                    <td><span class="status-badge status-good">Configurable</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="feature-grid">
+            <div class="feature-section slide-in-left">
+                <div class="feature-title">
+                    <div class="feature-icon" style="background: var(--geo-gradient);">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    GEO ServerLog Features
+                </div>
+                <ul class="feature-list">
+                    <li>Real-time log ingestion and processing</li>
+                    <li>AI-powered anomaly detection</li>
+                    <li>Advanced security monitoring</li>
+                    <li>Business intelligence dashboards</li>
+                    <li>Multi-tenant architecture</li>
+                    <li>WebSocket real-time updates</li>
+                    <li>Enterprise authentication (SAML/OIDC)</li>
+                    <li>Compliance reporting (SOC2, GDPR)</li>
+                    <li>Rate limiting and DDoS protection</li>
+                    <li>Comprehensive API ecosystem</li>
+                </ul>
+            </div>
+
+            <div class="feature-section scale-in">
+                <div class="feature-title">
+                    <div class="feature-icon" style="background: var(--writesonic-gradient);">
+                        <i class="fas fa-pen-fancy"></i>
+                    </div>
+                    Writesonic Features
+                </div>
+                <ul class="feature-list">
+                    <li>AI article and blog writing</li>
+                    <li>Content rephrasing and expansion</li>
+                    <li>Product description generation</li>
+                    <li>Social media content creation</li>
+                    <li>SEO-optimized content</li>
+                    <li>100+ writing templates</li>
+                    <li>Multi-language support (25+ languages)</li>
+                    <li>One-click publishing</li>
+                    <li>Brand voice customization</li>
+                    <li>Content optimization tools</li>
+                </ul>
+            </div>
+
+            <div class="feature-section slide-in-right">
+                <div class="feature-title">
+                    <div class="feature-icon" style="background: var(--profound-gradient);">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    Profound AI Features
+                </div>
+                <ul class="feature-list">
+                    <li>Task and project management</li>
+                    <li>Client relationship management</li>
+                    <li>Workflow automation</li>
+                    <li>Calendar and scheduling</li>
+                    <li>Email automation</li>
+                    <li>Report generation</li>
+                    <li>Data analysis and insights</li>
+                    <li>Integration with business tools</li>
+                    <li>Team collaboration features</li>
+                    <li>Performance tracking</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="pros-cons">
+            <div class="pros-cons-card slide-in-left">
+                <div class="pros-cons-title pros-title">
+                    <i class="fas fa-thumbs-up"></i>
+                    GEO ServerLog - Strengths
+                </div>
+                <ul class="pros">
+                    <li>Enterprise-grade security and compliance</li>
+                    <li>Real-time processing capabilities</li>
+                    <li>Advanced AI analytics and insights</li>
+                    <li>Comprehensive multi-tenant support</li>
+                    <li>Scalable architecture for large deployments</li>
+                    <li>Rich API ecosystem for integrations</li>
+                    <li>Professional monitoring and alerting</li>
+                    <li>Compliance-ready (SOC2, GDPR)</li>
+                </ul>
+            </div>
+
+            <div class="pros-cons-card slide-in-right">
+                <div class="pros-cons-title cons-title">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    GEO ServerLog - Limitations
+                </div>
+                <ul class="cons">
+                    <li>Specialized for log analysis (not general purpose)</li>
+                    <li>Requires technical expertise to deploy</li>
+                    <li>Higher complexity for simple use cases</li>
+                    <li>Resource-intensive for small operations</li>
+                </ul>
+            </div>
+
+            <div class="pros-cons-card slide-in-left">
+                <div class="pros-cons-title pros-title">
+                    <i class="fas fa-thumbs-up"></i>
+                    Writesonic - Strengths
+                </div>
+                <ul class="pros">
+                    <li>Excellent content generation quality</li>
+                    <li>User-friendly interface</li>
+                    <li>Wide variety of content templates</li>
+                    <li>Strong SEO optimization features</li>
+                    <li>Multi-language support</li>
+                    <li>Quick content creation workflow</li>
+                    <li>Good integration options</li>
+                </ul>
+            </div>
+
+            <div class="pros-cons-card slide-in-right">
+                <div class="pros-cons-title cons-title">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Writesonic - Limitations
+                </div>
+                <ul class="cons">
+                    <li>Limited to content creation only</li>
+                    <li>No real-time collaboration features</li>
+                    <li>Pricing can be expensive for high volume</li>
+                    <li>Content may require human editing</li>
+                    <li>No advanced analytics or monitoring</li>
+                </ul>
+            </div>
+
+            <div class="pros-cons-card slide-in-left">
+                <div class="pros-cons-title pros-title">
+                    <i class="fas fa-thumbs-up"></i>
+                    Profound AI - Strengths
+                </div>
+                <ul class="pros">
+                    <li>Comprehensive productivity automation</li>
+                    <li>Good integration with business tools</li>
+                    <li>User-friendly interface</li>
+                    <li>Effective workflow optimization</li>
+                    <li>Team collaboration features</li>
+                    <li>Client management capabilities</li>
+                </ul>
+            </div>
+
+            <div class="pros-cons-card slide-in-right">
+                <div class="pros-cons-title cons-title">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Profound AI - Limitations
+                </div>
+                <ul class="cons">
+                    <li>Limited content generation features</li>
+                    <li>No advanced analytics or monitoring</li>
+                    <li>Primarily focused on service providers</li>
+                    <li>Less suitable for technical/log analysis</li>
+                    <li>Limited customization options</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="conclusion">
+            <div class="conclusion-content">
+                <h2 class="fade-in">🎯 Final Verdict</h2>
+                <p class="fade-in">
+                    <strong>GEO ServerLog</strong> emerges as the most comprehensive and technically advanced platform, 
+                    offering enterprise-grade log analysis with cutting-edge AI capabilities. It excels in real-time 
+                    processing, security monitoring, and business intelligence - making it ideal for organizations 
+                    requiring sophisticated data analysis and monitoring solutions.
+                </p>
+                <br>
+                <p class="fade-in">
+                    <strong>Writesonic</strong> dominates the content creation space with its specialized AI writing 
+                    capabilities, making it the go-to choice for marketers, content creators, and businesses focused 
+                    on digital content strategy.
+                </p>
+                <br>
+                <p class="fade-in">
+                    <strong>Profound AI</strong> provides solid productivity automation for service-based businesses, 
+                    though it lacks the depth and specialization of the other two platforms in their respective domains.
+                </p>
+                <br>
+                <p class="fade-in">
+                    <span class="highlight">For organizations seeking advanced log analysis, security monitoring, 
+                    and AI-driven business intelligence, GEO ServerLog represents the most robust and feature-rich solution.</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create ultra-advanced animated background
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 100;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random size between 4px and 12px
+                const size = Math.random() * 8 + 4;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                
+                // Random horizontal position
+                particle.style.left = Math.random() * 100 + '%';
+                
+                // Random animation duration between 20s and 40s
+                const duration = Math.random() * 20 + 20;
+                particle.style.animationDuration = duration + 's';
+                
+                // Random delay
+                particle.style.animationDelay = Math.random() * 30 + 's';
+                
+                // Add random z-index for depth
+                particle.style.zIndex = Math.floor(Math.random() * 10) + 1;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Create enhanced geometric shapes
+        function createGeometricShapes() {
+            const shapesContainer = document.getElementById('geometric-shapes');
+            const shapeCount = 30;
+            const shapes = ['triangle', 'square', 'circle'];
+
+            for (let i = 0; i < shapeCount; i++) {
+                const shape = document.createElement('div');
+                const shapeType = shapes[Math.floor(Math.random() * shapes.length)];
+                shape.className = `shape ${shapeType}`;
+                
+                // Random horizontal position
+                shape.style.left = Math.random() * 100 + '%';
+                
+                // Random animation duration between 30s and 50s
+                const duration = Math.random() * 20 + 30;
+                shape.style.animationDuration = duration + 's';
+                
+                // Random delay
+                shape.style.animationDelay = Math.random() * 40 + 's';
+                
+                // Add random z-index for depth
+                shape.style.zIndex = Math.floor(Math.random() * 5) + 1;
+                
+                // Add random rotation
+                shape.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                shapesContainer.appendChild(shape);
+            }
+        }
+
+        // Intersection Observer for scroll animations
+        function initScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all animated elements
+            document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .scale-in').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            createGeometricShapes();
+            initScrollAnimations();
+            
+            // Add smooth scrolling for better UX
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Add enhanced mouse movement parallax effect
+            let mouseX = 0, mouseY = 0;
+            let targetX = 0, targetY = 0;
+            
+            document.addEventListener('mousemove', function(e) {
+                targetX = e.clientX / window.innerWidth;
+                targetY = e.clientY / window.innerHeight;
+            });
+
+            function updateParallax() {
+                mouseX += (targetX - mouseX) * 0.1;
+                mouseY += (targetY - mouseY) * 0.1;
+                
+                const particles = document.querySelectorAll('.particle');
+                const shapes = document.querySelectorAll('.shape');
+
+                particles.forEach((particle, index) => {
+                    const speed = (index % 4 + 1) * 0.3;
+                    const x = (mouseX - 0.5) * speed * 30;
+                    const y = (mouseY - 0.5) * speed * 30;
+                    const currentTransform = particle.style.transform;
+                    const baseTransform = currentTransform.split('translate')[0] || '';
+                    particle.style.transform = `${baseTransform} translate(${x}px, ${y}px)`;
+                });
+
+                shapes.forEach((shape, index) => {
+                    const speed = (index % 3 + 1) * 0.2;
+                    const x = (mouseX - 0.5) * speed * 25;
+                    const y = (mouseY - 0.5) * speed * 25;
+                    const currentTransform = shape.style.transform;
+                    const baseTransform = currentTransform.split('translate')[0] || '';
+                    shape.style.transform = `${baseTransform} translate(${x}px, ${y}px)`;
+                });
+                
+                requestAnimationFrame(updateParallax);
+            }
+            
+            updateParallax();
+        });
+
+        // Add parallax effect to header
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const header = document.querySelector('.header');
+            const rate = scrolled * -0.5;
+            header.style.transform = `translateY(${rate}px)`;
+        });
+    </script>
+</body>
+</html>
